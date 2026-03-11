@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Easy CV Builder</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f2f2;
+margin:0;
+padding:0;
+}
+
+.container{
+display:flex;
+height:100vh;
+}
+
+.form{
+width:40%;
+background:white;
+padding:20px;
+overflow:auto;
+}
+
+.preview{
+width:60%;
+padding:30px;
+background:#ddd;
+display:flex;
+justify-content:center;
+}
+
+.cv{
+background:white;
+width:800px;
+padding:40px;
+}
+
+h1{
+margin-bottom:5px;
+}
+
+.section{
+margin-top:20px;
+}
+
+input,textarea{
+width:100%;
+padding:8px;
+margin-top:5px;
+margin-bottom:15px;
+}
+
+button{
+padding:12px;
+background:#3498db;
+color:white;
+border:none;
+width:100%;
+font-size:16px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="form">
+
+<h2>Enter Your Details</h2>
+
+<label>Name</label>
+<input id="name" oninput="update()">
+
+<label>Job Title</label>
+<input id="title" oninput="update()">
+
+<label>Email</label>
+<input id="email" oninput="update()">
+
+<label>Phone</label>
+<input id="phone" oninput="update()">
+
+<label>Summary</label>
+<textarea id="summary" oninput="update()"></textarea>
+
+<label>Skills</label>
+<textarea id="skills" oninput="update()"></textarea>
+
+<label>Education</label>
+<textarea id="education" oninput="update()"></textarea>
+
+<label>Experience</label>
+<textarea id="experience" oninput="update()"></textarea>
+
+<button onclick="window.print()">Download CV</button>
+
+</div>
+
+
+<div class="preview">
+
+<div class="cv">
+
+<h1 id="pname">Your Name</h1>
+<p id="ptitle">Job Title</p>
+<p id="pcontact">email | phone</p>
+
+<div class="section">
+<h3>Profile</h3>
+<p id="psummary"></p>
+</div>
+
+<div class="section">
+<h3>Skills</h3>
+<p id="pskills"></p>
+</div>
+
+<div class="section">
+<h3>Experience</h3>
+<p id="pexperience"></p>
+</div>
+
+<div class="section">
+<h3>Education</h3>
+<p id="peducation"></p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+function update(){
+
+document.getElementById("pname").innerText =
+document.getElementById("name").value;
+
+document.getElementById("ptitle").innerText =
+document.getElementById("title").value;
+
+document.getElementById("pcontact").innerText =
+document.getElementById("email").value + " | " +
+document.getElementById("phone").value;
+
+document.getElementById("psummary").innerText =
+document.getElementById("summary").value;
+
+document.getElementById("pskills").innerText =
+document.getElementById("skills").value;
+
+document.getElementById("pexperience").innerText =
+document.getElementById("experience").value;
+
+document.getElementById("peducation").innerText =
+document.getElementById("education").value;
+
+}
+
+</script>
+
+</body>
+</html>
